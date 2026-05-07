@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vote</title>
+</head>
+<body>
+
+<h2>Vote for your candidate</h2>
+
+<button onclick="vote('Candidate A')">Candidate A</button>
+<button onclick="vote('Candidate B')">Candidate B</button>
+
+<br><br>
+
+<button onclick="viewResults()">View Results</button>
+
+<div id="results"></div>
+
+<script>
+async function viewResults() {
+    try {
+        const res = await fetch("/results");
+        const data = await res.json();
+
+        let output = "<h3>Results:</h3>";
+
+        if (data.length === 0) {
+            output += "<p>No votes yet</p>";
+        } else {
+            data.forEach(c => {
+                output += `<p>${c.name}: ${c.votes} votes</p>`;
+            });
+        }
+
+        document.getElementById("results").innerHTML = output;
+    } catch (err) {
+        console.log(err);
+        alert("Error loading results");
+    }
+}
+</script>
+</body>
+</html>
